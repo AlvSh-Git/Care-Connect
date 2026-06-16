@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page - CareConnect</title>
+    <link rel="stylesheet" href="asset/css/style.css">
+    <style>
+        .test-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+        }
+        .test-result {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+        }
+        .test-pass {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .test-fail {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">🌍 CareConnect - Test Page</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>CareConnect System Test</h1>
+        <p>Halaman ini untuk testing fungsi-fungsi sistem baru.</p>
+
+        <div id="testResults"></div>
+
+        <div class="card mt-4">
+            <h2>Quick Actions</h2>
+            <div class="flex gap-2">
+                <button onclick="testAll()" class="btn btn-primary">Run All Tests</button>
+                <button onclick="resetData()" class="btn btn-danger">Reset Data</button>
+                <button onclick="location.href='login.html'" class="btn btn-outline">Go to Login</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="src/data.js"></script>
+    <script>
+        const testResults = document.getElementById('testResults');
+
+        function createTestSection(title) {
+            const section = document.createElement('div');
+            section.className = 'test-section';
+            section.innerHTML = `<h2>${title}</h2>`;
+            testResults.appendChild(section);
+            return section;
+        }
+
+        function addTestResult(section, testName, passed, message = '') {
+            const result = document.createElement('div');
+            result.className = `test-result ${passed ? 'test-pass' : 'test-fail'}`;
+            result.innerHTML = `
+                <strong>${passed ? '✅' : '❌'} ${testName}</strong>
+                ${message ? `<br><small>${message}</small>` : ''}
+            `;
+            section.appendChild(result);
+        }
+
+        function testDataStructure() {
+            const section = createTestSection('Data Structure Tests');
+            
+            // Test users array
+            addTestResult(section, 'Users Array Exists', 
+                Array.isArray(CareConnectData.users),
+                `Found ${CareConnectData.users.length} users`);
+            
+            // Test admin user
+            const admin = CareConnectData.users.find(u => u.role === 'admin');
+            addTestResult(section, 'Admin User Exists', 
+                admin !== undefined,
+                admin ? `Username: ${admin.username}` : '');
+            
+            // Test panti users
+            const pantiUsers = CareConnectData.users.filter(u => u.role === 'panti');
+            addTestResult(section, 'Panti Users Exist', 
+                pantiUsers.length > 0,
+                `Found ${pantiUsers.length} panti users`);
+            
+            // Test customer user
+            const customer = CareConnectData.users.find(u => u.role === 'customer');
+            addTestResult(section, 'Customer User Exists', 
+                customer !== undefined,
+                customer ? `Username: ${customer.username}` : '');
+            
+            // Test panti array
+            addTestResult(section, 'Panti Array Exists', 
+                Array.isArray(CareConnectData.panti),
+                `Found ${CareConnectData.panti.length} panti`);
+        }
+
+        function testHelperFunctions() {
+            const section = createTestSection('Helper Functions Tests');
+            
+            // Test authenticateUser
+            const validUser = authenticateUser('admin', 'admin123');
+            addTestResult(section, 'authenticateUser() - Valid Credentials', 
+                validUser !== undefined,
+                validUser ? `Logged in as: ${validUser.name}` : '');
+            
+            const invalidUser = authenticateUser('admin', 'wrongpass');
+            addTestResult(section, 'authenticateUser() - Invalid Credentials', 
+                invalidUser === undefined,
+                'Correctly rejected invalid credentials');
+            
+            // Test getPantiById
+            const panti = getPantiById(1);
+            addTestResult(section, 'getPantiById()', 
+                panti !== undefined,
+                panti ? `Found: ${panti.name}` : '');
+            
+            // Test getAllNeeds
+            const allNeeds = getAllNeeds();
+            addTestResult(section, 'getAllNeeds()', 
+                Array.isArray(allNeeds) && allNeeds.length > 0,
+                `Found ${allNeeds.length} needs across all panti`);
+            
+            // Test new helper functions
+            addTestResult(section, 'isPanti() Function Exists', 
+                typeof isPanti === 'function');
+            
+            addTestResult(section, 'requirePanti() Function Exists', 
+                typeof requirePanti === 'function');
+            
+            addTestResult(section, 'requirePantiOrAdmin() Function Exists', 
+                typeof requirePantiOrAdmin === 'function');
+            
+            addTestResult(section, 'addNeedToPanti() Function Exists', 
+                typeof addNeedToPanti === 'function');
+            
+            addTestResult(section, 'getCurrentPantiData() Function Exists', 
+                typeof getCurrentPantiData === 'function');
+        }
+
+        function testPantiUserRelationship() {
+            const section = createTestSection('Panti-User Relationship Tests');
+            
+            const pantiUsers = CareConnectData.users.filter(u => u.role === 'panti');
+            
+            pantiUsers.forEach(user => {
+                const panti = getPantiById(user.pantiId);
+                addTestResult(section, `Panti User "${user.username}" has valid pantiId`, 
+                    panti !== undefined,
+                    panti ? `Linked to: ${panti.name}` : `pantiId ${user.pantiId} not found`);
+            });
+        }
+
+        function testFileExistence() {
+            const section = createTestSection('File Existence Tests');
+            
+            // Note: Can't actually test file existence from client-side
+            // This is more of a checklist
+            const requiredFiles = [
+                { file: 'admin-dashboard.html', description: 'Admin dashboard page' },
+                { file: 'src/admin-dashboard.js', description: 'Admin dashboard script' },
+                { file: 'panti-dashboard.html', description: 'Panti dashboard page' },
+                { file: 'src/panti-dashboard.js', description: 'Panti dashboard script' },
+                { file: 'add-need.html', description: 'Add/Edit need page' },
+                { file: 'src/add-need.js', description: 'Add/Edit need script' }
+            ];
+            
+            const info = document.createElement('div');
+            info.style.padding = '1rem';
+            info.style.backgroundColor = 'var(--bg-light)';
+            info.style.borderRadius = '0.5rem';
+            info.innerHTML = `
+                <p><strong>Required Files Checklist:</strong></p>
+                <ul>
+                    ${requiredFiles.map(f => `<li><code>${f.file}</code> - ${f.description}</li>`).join('')}
+                </ul>
+                <p><small>✅ Manual verification required</small></p>
+            `;
+            section.appendChild(info);
+        }
+
+        function testRoleBasedData() {
+            const section = createTestSection('Role-Based Data Tests');
+            
+            // Count by role
+            const roles = {
+                admin: CareConnectData.users.filter(u => u.role === 'admin').length,
+                panti: CareConnectData.users.filter(u => u.role === 'panti').length,
+                customer: CareConnectData.users.filter(u => u.role === 'customer').length
+            };
+            
+            addTestResult(section, 'At least 1 Admin user', 
+                roles.admin >= 1,
+                `Found ${roles.admin} admin(s)`);
+            
+            addTestResult(section, 'At least 1 Panti user', 
+                roles.panti >= 1,
+                `Found ${roles.panti} panti user(s)`);
+            
+            addTestResult(section, 'At least 1 Customer user', 
+                roles.customer >= 1,
+                `Found ${roles.customer} customer(s)`);
+            
+            // Check panti have needs
+            const pantiWithNeeds = CareConnectData.panti.filter(p => p.needs.length > 0);
+            addTestResult(section, 'Panti have needs', 
+                pantiWithNeeds.length > 0,
+                `${pantiWithNeeds.length}/${CareConnectData.panti.length} panti have needs`);
+        }
+
+        function testAll() {
+            testResults.innerHTML = '';
+            testDataStructure();
+            testHelperFunctions();
+            testPantiUserRelationship();
+            testRoleBasedData();
+            testFileExistence();
+        }
+
+        function resetData() {
+            if (confirm('⚠️ Ini akan menghapus semua data dan kembali ke data default.\n\nLanjutkan?')) {
+                localStorage.removeItem('careConnectData');
+                sessionStorage.removeItem('currentUser');
+                alert('✅ Data berhasil direset!\n\nHalaman akan dimuat ulang.');
+                location.reload();
+            }
+        }
+
+        // Run tests on load
+        testAll();
+    </script>
+</body>
+</html>

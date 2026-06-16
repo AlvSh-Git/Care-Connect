@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CareConnect</title>
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="login.html" class="logo">
+                <img src="asset/css/Gambar/logo care-connect.png" alt="CareConnect Logo" class="logo-img">
+                <span>CareConnect</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div style="max-width: 450px; margin: 4rem auto;">
+            <div class="card">
+                <div class="text-center mb-4">
+                    <div style="margin-bottom: 1rem;">
+                        <img src="asset/css/Gambar/logo care-connect.png" alt="CareConnect Logo" style="width: 120px; height: auto;">
+                    </div>
+                    <h1 style="margin-bottom: 0.5rem;">CareConnect</h1>
+                    <p style="color: var(--text-light);">Berbagi Kebaikan untuk Sesama</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" id="username" class="form-input" placeholder="Masukkan username" required autofocus>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="Masukkan password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Login
+                    </button>
+                </form>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <p style="text-align: center; color: var(--text-light); margin-bottom: 1rem; font-size: 0.875rem;">
+                        Demo Accounts:
+                    </p>
+                    <div style="background-color: var(--bg-light); padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem;">
+                        <p style="margin-bottom: 0.5rem;">
+                            <strong>Super Admin:</strong><br>
+                            Username: <code>admin</code> | Password: <code>admin123</code>
+                        </p>
+                        <p style="margin-bottom: 0.5rem;">
+                            <strong>Panti (contoh):</strong><br>
+                            Username: <code>panti1</code> | Password: <code>panti123</code>
+                        </p>
+                        <p style="margin: 0;">
+                            <strong>Customer:</strong><br>
+                            Username: <code>customer</code> | Password: <code>customer123</code>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="src/data.js"></script>
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+
+            // Check credentials
+            const user = authenticateUser(username, password);
+
+            if (user) {
+                // Save session
+                sessionStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Redirect based on role
+                if (user.role === 'admin') {
+                    window.location.href = 'admin-dashboard.html';
+                } else if (user.role === 'panti') {
+                    window.location.href = 'panti-dashboard.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } else {
+                alert('❌ Username atau password salah!\n\nSilakan coba lagi atau gunakan akun demo.');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+
+        // Check if already logged in
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (currentUser) {
+            const user = JSON.parse(currentUser);
+            if (user.role === 'admin') {
+                window.location.href = 'admin-dashboard.html';
+            } else if (user.role === 'panti') {
+                window.location.href = 'panti-dashboard.html';
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

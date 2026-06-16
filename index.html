@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">http://127.0.0.1:3000/index.html
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect - Beranda</title>
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <img src="asset/css/Gambar/logo care-connect.png" alt="CareConnect Logo" class="logo-img">
+                <span>CareConnect</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <!-- Will be populated by JavaScript based on role -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Full Background -->
+    <section class="hero-section">
+        <div class="hero-overlay">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Berbagi Kebaikan untuk Sesama</h1>
+                    <p class="hero-subtitle">CareConnect - Jembatan Kasih untuk Panti Asuhan</p>
+                    <div class="mission-box">
+                        <h2 class="mission-title">Misi Kami</h2>
+                        <p class="mission-text">
+                            Menghubungkan hati yang peduli dengan mereka yang membutuhkan. 
+                            Kami percaya setiap anak berhak mendapatkan pendidikan, makanan bergizi, 
+                            dan masa depan yang cerah tanpa memandang suku, agama, atau latar belakang.
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 4rem; padding-bottom: 4rem;">
+        <h1 class="text-center mb-4">Bantu Panti di Sekitar Anda</h1>
+        <p class="text-center" style="font-size: 1.125rem; color: var(--text-light); max-width: 600px; margin: 0 auto 3rem;">
+            Pilih kebutuhan panti yang ingin Anda bantu. Setiap kontribusi Anda sangat berarti untuk masa depan mereka.
+        </p>
+        
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari kebutuhan panti...">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-item">
+                <select id="locationFilter" class="form-select">
+                    <option value="">Semua Lokasi</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <select id="categoryFilter" class="form-select">
+                    <option value="">Semua Kategori</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <select id="urgencyFilter" class="form-select">
+                    <option value="">Semua Urgensi</option>
+                    <option value="high">Mendesak</option>
+                    <option value="medium">Sedang</option>
+                    <option value="low">Rendah</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Needs List -->
+        <div id="needsList" class="grid grid-3">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Happy Children Gallery -->
+    <section class="children-gallery">
+        <div class="container">
+            <h2 class="section-title text-center">Senyum Mereka, Harapan Kita 😊</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="asset/css/Gambar/panti anak1.jpeg" alt="Panti Anak 1" class="gallery-img">
+                    <p class="gallery-caption">Bersama dalam kebahagiaan</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="asset/css/Gambar/panti anak2.jpg" alt="Panti Anak 2" class="gallery-img">
+                    <p class="gallery-caption">Semangat belajar tanpa henti</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="asset/css/Gambar/panti anak3.jpg" alt="Panti Anak 3" class="gallery-img">
+                    <p class="gallery-caption">Ceria bermain bersama teman</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="asset/css/Gambar/panti anak4.jpg" alt="Panti Anak 4" class="gallery-img">
+                    <p class="gallery-caption">Keberagaman adalah kekuatan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <h2 class="section-title text-center" style="color: white;">Dampak Kebaikan Anda</h2>
+            <div class="impact-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Anak Terbantu</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Panti Asuhan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Donasi Terkumpul</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Transparansi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CareConnect</h3>
+                    <p>Jembatan kasih untuk panti asuhan di Indonesia</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hubungi Kami</h4>
+                    <p>📧 info@careconnect.id</p>
+                    <p>📞 (031) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tentang</h4>
+                    <p>Platform donasi untuk panti asuhan yang transparan dan terpercaya</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CareConnect. Berbagi Kebaikan untuk Sesama.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="src/data.js"></script>
+    <script src="src/home.js"></script>
+</body>
+</html>

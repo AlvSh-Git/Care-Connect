@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CareConnect</title>
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="admin-dashboard.html" class="logo">
+                <img src="asset/css/Gambar/logo care-connect.png" alt="CareConnect Logo" class="logo-img">
+                <span>CareConnect - Admin</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="admin-dashboard.html">Dashboard</a></li>
+                <li><a href="index.html?preview=admin">Lihat Website</a></li>
+                <li><a href="#" onclick="logout(); return false;" style="color: var(--danger-color);">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="flex-between mb-4">
+            <h1 style="margin: 0;">Admin Dashboard</h1>
+            <button id="addPantiBtn" class="btn btn-primary">+ Tambah Panti Asuhan Baru</button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-4 mb-4">
+            <div class="card">
+                <h3 style="color: var(--text-light); font-size: 0.875rem; margin-bottom: 0.5rem;">Total Panti</h3>
+                <p id="totalPanti" style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 0;">0</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--text-light); font-size: 0.875rem; margin-bottom: 0.5rem;">Total Kebutuhan</h3>
+                <p id="totalNeeds" style="font-size: 2rem; font-weight: bold; color: var(--secondary-color); margin: 0;">0</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--text-light); font-size: 0.875rem; margin-bottom: 0.5rem;">Total Donasi</h3>
+                <p id="totalDonations" style="font-size: 2rem; font-weight: bold; color: var(--warning-color); margin: 0;">0</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--text-light); font-size: 0.875rem; margin-bottom: 0.5rem;">User Panti Asuhan</h3>
+                <p id="totalPantiUsers" style="font-size: 2rem; font-weight: bold; color: var(--info-color); margin: 0;">0</p>
+            </div>
+        </div>
+
+        <!-- Panti List -->
+        <div class="card mb-4">
+            <h2 class="card-title">Daftar Panti Asuhan</h2>
+            <div id="pantiList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- User Management -->
+        <div class="card">
+            <h2 class="card-title">User Panti Asuhan Terdaftar</h2>
+            <div id="usersList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Panti Modal -->
+    <div id="pantiModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Tambah Panti Asuhan Baru</h2>
+                <button class="modal-close" onclick="closePantiModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="pantiForm">
+                    <div class="form-group">
+                        <label for="pantiName" class="form-label">Nama Panti Asuhan</label>
+                        <input type="text" id="pantiName" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pantiLocation" class="form-label">Lokasi</label>
+                        <select id="pantiLocation" class="form-select" required>
+                            <option value="">Pilih Lokasi</option>
+                            <option value="Surabaya Timur">Surabaya Timur</option>
+                            <option value="Surabaya Barat">Surabaya Barat</option>
+                            <option value="Surabaya Selatan">Surabaya Selatan</option>
+                            <option value="Surabaya Utara">Surabaya Utara</option>
+                            <option value="Surabaya Pusat">Surabaya Pusat</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pantiAddress" class="form-label">Alamat Lengkap</label>
+                        <textarea id="pantiAddress" class="form-input" rows="2" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pantiPhone" class="form-label">Telepon</label>
+                        <input type="tel" id="pantiPhone" class="form-input" placeholder="031-xxxxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pantiImage" class="form-label">URL Gambar</label>
+                        <input type="url" id="pantiImage" class="form-input" placeholder="https://...">
+                        <small style="color: var(--text-light); font-size: 0.875rem;">
+                            Kosongkan untuk menggunakan gambar default
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pantiDescription" class="form-label">Deskripsi</label>
+                        <textarea id="pantiDescription" class="form-input" rows="3" required></textarea>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 1rem;">
+                        <h3 style="font-size: 1rem; margin-bottom: 1rem;">Buat User untuk Panti Asuhan Ini</h3>
+                        
+                        <div class="form-group">
+                            <label for="pantiUsername" class="form-label">Username</label>
+                            <input type="text" id="pantiUsername" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pantiPassword" class="form-label">Password</label>
+                            <input type="password" id="pantiPassword" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pantiEmail" class="form-label">Email</label>
+                            <input type="email" id="pantiEmail" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pantiContactPhone" class="form-label">No. HP Pengelola</label>
+                            <input type="tel" id="pantiContactPhone" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary flex-1">Simpan</button>
+                        <button type="button" class="btn btn-outline" onclick="closePantiModal()">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/data.js"></script>
+    <script src="src/admin-dashboard.js"></script>
+</body>
+</html>

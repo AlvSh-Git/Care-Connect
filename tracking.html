@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Donasi - CareConnect</title>
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <img src="asset/css/Gambar/logo care-connect.png" alt="CareConnect Logo" class="logo-img">
+                <span>CareConnect</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <!-- Will be populated by JavaScript -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h1 class="mb-4">Tracking Donasi</h1>
+
+        <!-- Donation List -->
+        <div id="donationList">
+            <!-- Will be populated by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" style="display: none;" class="text-center p-4">
+            <p style="font-size: 3rem; margin-bottom: 1rem;">📦</p>
+            <h2 style="margin-bottom: 1rem;">Belum Ada Donasi</h2>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">Mulai berbagi kebaikan dengan berdonasi sekarang!</p>
+            <a href="index.html" class="btn btn-primary">Lihat Kebutuhan Panti</a>
+        </div>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Detail Donasi</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="src/data.js"></script>
+    <script src="src/tracking.js"></script>
+</body>
+</html>

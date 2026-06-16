@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Panti Asuhan - CareConnect</title>
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="panti-dashboard.html" class="logo">
+                <img src="asset/css/Gambar/logo care-connect.png" alt="CareConnect Logo" class="logo-img">
+                <span>CareConnect</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="panti-dashboard.html">Dashboard</a></li>
+                <li><a href="index.html?preview=panti">Lihat Website</a></li>
+                <li><a href="add-need.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">+ Tambah Kebutuhan</a></li>
+                <li><a href="#" onclick="logout(); return false;" style="color: var(--danger-color);">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="flex-between mb-4">
+            <h1 style="margin: 0;">Dashboard Panti Asuhan</h1>
+            <select id="pantiSelect" class="form-select" style="max-width: 300px;">
+                <!-- Will be populated by JavaScript -->
+            </select>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-3 mb-4">
+            <div class="card">
+                <h3 style="color: var(--text-light); font-size: 0.875rem; margin-bottom: 0.5rem;">Total Kebutuhan</h3>
+                <p id="totalNeeds" style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 0;"></p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--text-light); font-size: 0.875rem; margin-bottom: 0.5rem;">Kebutuhan Terpenuhi</h3>
+                <p id="fulfilledNeeds" style="font-size: 2rem; font-weight: bold; color: var(--secondary-color); margin: 0;"></p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--text-light); font-size: 0.875rem; margin-bottom: 0.5rem;">Donasi Diterima</h3>
+                <p id="receivedDonations" style="font-size: 2rem; font-weight: bold; color: var(--warning-color); margin: 0;"></p>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-2 mb-4">
+            <a href="add-need.html" class="btn btn-primary">+ Tambah Kebutuhan</a>
+            <button id="refreshBtn" class="btn btn-outline">🔄 Refresh Data</button>
+        </div>
+
+        <!-- Active Needs -->
+        <div class="card">
+            <div class="flex-between mb-3">
+                <h2 class="card-title" style="margin: 0;">Daftar Kebutuhan Aktif</h2>
+                <select id="statusFilter" class="form-select" style="max-width: 200px;">
+                    <option value="all">Semua Status</option>
+                    <option value="active">Masih Butuh</option>
+                    <option value="fulfilled">Sudah Terpenuhi</option>
+                </select>
+            </div>
+            
+            <div id="needsList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Incoming Donations -->
+        <div class="card mt-4">
+            <h2 class="card-title">Donasi Masuk</h2>
+            <div id="donationsList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Update Status Modal -->
+    <div id="updateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Update Status Donasi</h2>
+                <button class="modal-close" onclick="closeUpdateModal()">&times;</button>
+            </div>
+            <div id="updateModalBody">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="src/data.js"></script>
+    <script src="src/panti-dashboard.js"></script>
+</body>
+</html>

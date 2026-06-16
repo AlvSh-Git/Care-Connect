@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Panti - CareConnect</title>
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <img src="asset/css/Gambar/logo care-connect.png" alt="CareConnect Logo" class="logo-img">
+                <span>CareConnect</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <!-- Will be populated by JavaScript -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <a href="index.html" class="btn btn-outline mb-3">← Kembali</a>
+
+        <!-- Panti Information -->
+        <div class="card">
+            <img id="pantiImage" src="" alt="Panti" class="card-img" style="height: 300px;">
+            <h1 id="pantiName" class="card-title" style="font-size: 2rem;"></h1>
+            <div class="card-text">
+                <p><strong>📍 Lokasi:</strong> <span id="pantiLocation"></span></p>
+                <p><strong>📫 Alamat:</strong> <span id="pantiAddress"></span></p>
+                <p><strong>📞 Telepon:</strong> <span id="pantiPhone"></span></p>
+                <p id="pantiDescription"></p>
+            </div>
+        </div>
+
+        <!-- Needs List -->
+        <h2 class="mt-4 mb-3">Daftar Kebutuhan</h2>
+        <div id="needsList">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </main>
+
+    <script src="src/data.js"></script>
+    <script src="src/panti-detail.js"></script>
+</body>
+</html>

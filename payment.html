@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - CareConnect</title>
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <img src="asset/css/Gambar/logo care-connect.png" alt="CareConnect Logo" class="logo-img">
+                <span>CareConnect</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <!-- Will be populated by JavaScript -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h1 class="text-center mb-4">Konfirmasi Pembayaran</h1>
+
+            <!-- Donation Summary -->
+            <div class="card">
+                <h2 class="card-title">Ringkasan Donasi</h2>
+                <div id="donationSummary">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Payment Method (only for money donations) -->
+            <div id="paymentMethodSection" style="display: none;">
+                <div class="card">
+                    <h2 class="card-title">Metode Pembayaran</h2>
+                    <div class="form-group">
+                        <label class="form-label">Pilih Metode Pembayaran</label>
+                        <div style="display: grid; gap: 1rem;">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="qris" checked>
+                                <div class="payment-card">
+                                    <span style="font-size: 1.5rem;">📱</span>
+                                    <div>
+                                        <strong>QRIS</strong>
+                                        <p style="font-size: 0.875rem; color: var(--text-light); margin: 0;">Scan QR Code untuk pembayaran</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="bank">
+                                <div class="payment-card">
+                                    <span style="font-size: 1.5rem;">🏦</span>
+                                    <div>
+                                        <strong>Transfer Bank</strong>
+                                        <p style="font-size: 0.875rem; color: var(--text-light); margin: 0;">BCA, Mandiri, BNI, BRI</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="ewallet">
+                                <div class="payment-card">
+                                    <span style="font-size: 1.5rem;">💳</span>
+                                    <div>
+                                        <strong>E-Wallet</strong>
+                                        <p style="font-size: 0.875rem; color: var(--text-light); margin: 0;">GoPay, OVO, Dana, ShopeePay</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="paymentDetails" class="mt-3" style="background-color: var(--bg-light); padding: 1.5rem; border-radius: 0.5rem; display: none;">
+                        <!-- Payment details will be shown here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Information (for item donations) -->
+            <div id="shippingSection" style="display: none;">
+                <div class="card">
+                    <h2 class="card-title">Informasi Pengiriman</h2>
+                    <form id="shippingForm">
+                        <div class="form-group">
+                            <label for="senderName" class="form-label">Nama Pengirim</label>
+                            <input type="text" id="senderName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderPhone" class="form-label">Nomor Telepon</label>
+                            <input type="tel" id="senderPhone" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderAddress" class="form-label">Alamat Pengirim</label>
+                            <textarea id="senderAddress" class="form-textarea" required></textarea>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-2 mt-3">
+                <button onclick="history.back()" class="btn btn-outline" style="flex: 1;">Kembali</button>
+                <button id="confirmBtn" class="btn btn-primary" style="flex: 2;">Konfirmasi Pembayaran</button>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .payment-option {
+            cursor: pointer;
+            display: block;
+        }
+
+        .payment-option input[type="radio"] {
+            display: none;
+        }
+
+        .payment-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .payment-option input[type="radio"]:checked + .payment-card {
+            border-color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .payment-card:hover {
+            border-color: var(--primary-color);
+        }
+    </style>
+
+    <script src="src/data.js"></script>
+    <script src="src/payment.js"></script>
+</body>
+</html>

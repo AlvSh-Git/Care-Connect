@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Donor - CareConnect</title>
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <img src="asset/css/Gambar/logo care-connect.png" alt="CareConnect Logo" class="logo-img">
+                <span>CareConnect</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <!-- Will be populated by JavaScript -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h1 class="mb-4">Profil Donor</h1>
+
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+            <!-- Profile Card -->
+            <div>
+                <div class="card">
+                    <div class="text-center mb-3">
+                        <div style="
+                            width: 120px; 
+                            height: 120px; 
+                            border-radius: 50%; 
+                            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                            color: white;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 3rem;
+                            margin: 0 auto 1rem auto;
+                        ">
+                            👤
+                        </div>
+                        <h2 id="userName" style="margin-bottom: 0.5rem;"></h2>
+                        <p id="userEmail" style="color: var(--text-light);"></p>
+                    </div>
+
+                    <div style="background-color: var(--bg-light); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                        <div style="text-align: center; margin-bottom: 1rem;">
+                            <p style="color: var(--text-light); font-size: 0.875rem; margin-bottom: 0.25rem;">Total Donasi</p>
+                            <p id="totalDonations" style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 0;"></p>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="color: var(--text-light); font-size: 0.875rem; margin-bottom: 0.25rem;">Total Kontribusi</p>
+                            <p id="totalAmount" style="font-size: 1.5rem; font-weight: bold; color: var(--secondary-color); margin: 0;"></p>
+                        </div>
+                    </div>
+
+                    <button id="editProfileBtn" class="btn btn-primary btn-block">
+                        Edit Profil
+                    </button>
+                </div>
+
+                <!-- Achievements -->
+                <div class="card">
+                    <h3 class="card-title">🏆 Pencapaian</h3>
+                    <div id="achievements">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donation History -->
+            <div>
+                <div class="card">
+                    <h2 class="card-title">Riwayat Donasi</h2>
+                    
+                    <!-- Filter -->
+                    <div class="form-group">
+                        <select id="historyFilter" class="form-select">
+                            <option value="all">Semua Status</option>
+                            <option value="diproses">Diproses</option>
+                            <option value="dikirim">Dikirim</option>
+                            <option value="diterima">Diterima</option>
+                        </select>
+                    </div>
+
+                    <div id="donationHistory">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Profil</h2>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="editName" class="form-label">Nama Lengkap</label>
+                    <input type="text" id="editName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail" class="form-label">Email</label>
+                    <input type="email" id="editEmail" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPhone" class="form-label">Nomor Telepon</label>
+                    <input type="tel" id="editPhone" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAddress" class="form-label">Alamat</label>
+                    <textarea id="editAddress" class="form-textarea" required></textarea>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeEditModal()" class="btn btn-outline" style="flex: 1;">Batal</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="src/data.js"></script>
+    <script src="src/profile.js"></script>
+</body>
+</html>
